@@ -13,7 +13,7 @@
 <body>
 <header class="header">
   <a href="#inicio" class="brand"><span class="brand-mark" aria-hidden="true">☁</span><span>Cielos <i>por descubrir</i></span></a>
-  <nav aria-label="Navegación"><a href="#viaje">El viaje</a><a href="#cuaderno">Tu cielo</a><a href="#final">Una nota</a></nav>
+  <nav aria-label="Navegación"><a href="#viaje">El viaje</a><a href="#figuras">Figuras</a><a href="#cuaderno">Tu cielo</a><a href="#final">Una nota</a></nav>
 </header>
 <main id="inicio">
   <section class="hero">
@@ -69,6 +69,29 @@
       <button class="thumb" data-scene="3" type="button" aria-pressed="false"><img src="noche.webp" alt=""><span>Noche</span></button>
     </div>
   </section>
+  <section id="figuras" class="cloud-observatory">
+    <div class="section-heading"><div><p class="overline"><span class="dot"></span> El cielo de tu imaginación</p><h2>¿Y si las nubes<br>tomaran forma?</h2></div><p>Un día miras arriba y encuentras algo que no esperabas. Elige una figura para ver cómo se esconde entre las nubes.</p></div>
+    <div class="cloud-gallery">
+      <div class="cloud-stage">
+        <img id="cloudPhoto" src="nube-gato.webp" alt="Una nube blanca con forma de gatito en el cielo" loading="lazy">
+        <div class="cloud-stage-shade"></div>
+        <div class="cloud-photo-caption"><span>Lo que encontraste en el cielo</span><strong id="cloudName">Un gatito</strong></div>
+      </div>
+      <div class="cloud-picker">
+        <h3>Elige lo que quieres encontrar.</h3>
+        <div class="cloud-options" role="group" aria-label="Formas de las nubes">
+          <button type="button" class="cloud-option active" data-cloud="0" aria-pressed="true"><img src="nube-gato.webp" alt="" loading="lazy"><span>Gato</span></button>
+          <button type="button" class="cloud-option" data-cloud="1" aria-pressed="false"><img src="nube-conejo.webp" alt="" loading="lazy"><span>Conejo</span></button>
+          <button type="button" class="cloud-option" data-cloud="2" aria-pressed="false"><img src="nube-ballena.webp" alt="" loading="lazy"><span>Ballena</span></button>
+          <button type="button" class="cloud-option" data-cloud="3" aria-pressed="false"><img src="nube-mariposa.webp" alt="" loading="lazy"><span>Mariposa</span></button>
+          <button type="button" class="cloud-option" data-cloud="4" aria-pressed="false"><img src="nube-corazon.webp" alt="" loading="lazy"><span>Corazón</span></button>
+          <button type="button" class="cloud-option" data-cloud="5" aria-pressed="false"><img src="nube-barco.webp" alt="" loading="lazy"><span>Barquito</span></button>
+        </div>
+        <p id="cloudPhrase" class="cloud-phrase" aria-live="polite">Hasta el cielo sabe que a veces viene bien una compañía silenciosa y un pequeño gato que se queda cerca.</p>
+        <div class="cloud-actions"><button type="button" id="randomCloud" class="mini">Sorpréndeme ↻</button><button type="button" id="cloudToNotebook" class="button dark">Dibujar esta nube <span aria-hidden="true">↘</span></button></div>
+      </div>
+    </div>
+  </section>
   <section id="cuaderno" class="notebook">
     <div class="paper">
       <div class="section-heading"><div><p class="overline"><span class="dot"></span> El cuaderno de las nubes</p><h2>¿Tú qué ves aquí?</h2></div><p>Quizá un gatito, una ballena o algo que nadie más podría imaginar. Sigue la silueta de una nube con el dedo o el ratón. No hay respuestas correctas.</p></div>
@@ -89,7 +112,7 @@
           <h3>Tu propia postal.</h3>
           <p>Elige un cielo, dibuja lo que encuentres y ponle un nombre. Después podrás llevarte tu pequeña obra.</p>
           <label for="skySelect">Elige el paisaje</label>
-          <select id="skySelect"><option value="0">Amanecer</option><option value="1" selected>Día</option><option value="2">Atardecer</option><option value="3">Noche</option></select>
+          <select id="skySelect"><optgroup label="Paisajes"><option value="0">Amanecer</option><option value="1" selected>Día</option><option value="2">Atardecer</option><option value="3">Noche</option></optgroup><optgroup label="Figuras de nubes"><option value="4">Gato</option><option value="5">Conejo</option><option value="6">Ballena</option><option value="7">Mariposa</option><option value="8">Corazón</option><option value="9">Barquito</option></optgroup></select>
           <label for="caption">¿Qué título le pondrías?</label>
           <input type="text" id="caption" maxlength="75" placeholder="Ej. Una nube que parece un dragón">
           <button id="savePostcard" type="button" class="button dark">Guardar mi postal <span aria-hidden="true">↓</span></button>

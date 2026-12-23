@@ -32,9 +32,29 @@ controls.forEach(b=>b.addEventListener("click",()=>selectSky(Number(b.dataset.sc
 $("previous").addEventListener("click",()=>selectSky(Math.max(0,chapterIndex-1)));
 $("next").addEventListener("click",()=>selectSky((chapterIndex+1)%4));
 showSky(0);
+const cloudShapes=[
+  {name:"Gato",label:"Un gatito",file:"nube-gato.webp",alt:"Una nube blanca con forma de gato sentado",phrase:"Hasta el cielo sabe que a veces viene bien una compañía silenciosa y un pequeño gato que se queda cerca."},
+  {name:"Conejo",label:"Un conejito",file:"nube-conejo.webp",alt:"Una nube con la silueta de un conejo de orejas largas",phrase:"A veces la felicidad es tan sencilla como una nube con orejitas que te hace sonreír sin darte cuenta."},
+  {name:"Ballena",label:"Una ballena",file:"nube-ballena.webp",alt:"Una nube que parece una ballena nadando en el aire",phrase:"En algún lugar del cielo, una ballena se olvidó de que tenía que vivir en el mar y decidió nadar entre las nubes."},
+  {name:"Mariposa",label:"Una mariposa",file:"nube-mariposa.webp",alt:"Una nube de cuatro alas semejante a una mariposa",phrase:"Que siempre tengas libertad para cambiar de forma, tomar tu propio camino y disfrutar tus alas."},
+  {name:"Corazón",label:"Un corazón",file:"nube-corazon.webp",alt:"Una nube esponjosa con forma de corazón",phrase:"Un corazoncito de nube para recordarte que los detalles sencillos también pueden iluminar un día."},
+  {name:"Barquito",label:"Un barquito",file:"nube-barco.webp",alt:"Una nube con la silueta de un pequeño barco de vela",phrase:"Algunos viajes empiezan sin mapa: basta mirar arriba e imaginar hacia dónde podría llevarte el viento."}
+];
+let cloudIndex=0;
+const cloudOptions=[...document.querySelectorAll(".cloud-option")];
+function selectCloud(index){
+  if(!Number.isInteger(index)||index<0||index>=cloudShapes.length)return;
+  cloudIndex=index;const shape=cloudShapes[index],photo=$("cloudPhoto");
+  photo.src=shape.file;photo.alt=shape.alt;photo.classList.remove("cloud-arrive");void photo.offsetWidth;photo.classList.add("cloud-arrive");
+  $("cloudName").textContent=shape.label;$("cloudPhrase").textContent=shape.phrase;
+  cloudOptions.forEach((b,i)=>{const active=i===index;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+}
+cloudOptions.forEach(b=>b.addEventListener("click",()=>selectCloud(Number(b.dataset.cloud))));
+$("randomCloud").addEventListener("click",()=>selectCloud((cloudIndex+1+Math.floor(Math.random()*(cloudShapes.length-1)))%cloudShapes.length));
+const sketchSkies=[...skies,...cloudShapes];
 const canvas=$("drawing"),frame=$("sketchFrame"),ctx=canvas.getContext("2d");
 let sketchIndex=1,color="#ffffff",pointer=null,activeStroke=null;
-const sketches=[[],[],[],[]];
+const sketches=sketchSkies.map(()=>[]);
 const current=()=>sketches[sketchIndex];
 function drawStrokes(context,width,height,strokes){
   context.save();context.lineCap="round";context.lineJoin="round";context.lineWidth=Math.max(2.5,width*.0047);
@@ -60,7 +80,8 @@ resizeCanvas();
 $("undo").addEventListener("click",()=>{current().pop();redraw();});
 $("clear").addEventListener("click",()=>{sketches[sketchIndex]=[];redraw();});
 document.querySelectorAll(".color").forEach(b=>b.addEventListener("click",()=>{color=b.dataset.color;document.querySelectorAll(".color").forEach(c=>{const selected=c===b;c.classList.toggle("selected",selected);c.setAttribute("aria-pressed",String(selected));});}));
-$("skySelect").addEventListener("change",e=>{pointer=null;activeStroke=null;sketchIndex=Number(e.currentTarget.value);$("sketchImage").src=skies[sketchIndex].file;redraw();$("sketchStatus").textContent="";});
+$("skySelect").addEventListener("change",e=>{pointer=null;activeStroke=null;sketchIndex=Number(e.currentTarget.value);$("sketchImage").src=sketchSkies[sketchIndex].file;redraw();$("sketchStatus").textContent="";});
+$("cloudToNotebook").addEventListener("click",()=>{$("skySelect").value=String(skies.length+cloudIndex);$("skySelect").dispatchEvent(new Event("change"));$("cuaderno").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});});
 function cover(context,img,dx,dy,dw,dh){const scale=Math.max(dw/img.naturalWidth,dh/img.naturalHeight),sw=dw/scale,sh=dh/scale;context.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,dx,dy,dw,dh);}
 function lines(context,text,maxWidth){const words=text.split(/\s+/),out=[];let line="";for(const word of words){let test=line?line+" "+word:word;if(context.measureText(test).width>maxWidth&&line){out.push(line);line=word;}else line=test;}if(line)out.push(line);return out;}
 $("savePostcard").addEventListener("click",async()=>{
@@ -75,7 +96,7 @@ $("savePostcard").addEventListener("click",async()=>{
    const title=$("caption").value.trim()||"Una nube que solo yo vi";
    c.fillStyle="#304d52";c.font="italic 43px Georgia";const titleLines=lines(c,title,innerW-25).slice(0,2);
    titleLines.forEach((line,i)=>c.fillText(line,pad,innerH+pad+63+i*47,innerW));
-   c.fillStyle="#718884";c.font="500 22px Arial";c.fillText("CIELOS POR DESCUBRIR · "+skies[sketchIndex].name.toUpperCase(),pad,output.height-35);
+   c.fillStyle="#718884";c.font="500 22px Arial";c.fillText("CIELOS POR DESCUBRIR · "+sketchSkies[sketchIndex].name.toUpperCase(),pad,output.height-35);
    const blob=await new Promise(resolve=>output.toBlob(resolve,"image/png"));if(!blob)throw Error("No se pudo exportar");
    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mi-postal-del-cielo.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
    status.textContent="¡Tu postal está lista! Conserva ese pedacito de cielo.";
