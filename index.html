@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Una pequeña historia entre nubes: cuatro cielos, un cuaderno de imaginación y un rincón para guardar lo bonito.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f8f5ee">
+<title>Cielos por descubrir</title>
+<link rel="preload" as="image" href="dia.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <a href="#inicio" class="brand"><span class="brand-mark" aria-hidden="true">☁</span><span>Cielos <i>por descubrir</i></span></a>
+  <nav aria-label="Navegación"><a href="#viaje">El viaje</a><a href="#cuaderno">Tu cielo</a><a href="#final">Una nota</a></nav>
+</header>
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-copy"><p class="overline"><span class="dot"></span> Un pequeño regalo para ti</p>
+      <h1>El cielo nunca se<br class="wide"> mira <em>igual.</em></h1>
+      <p class="lead">Me gustaron mucho las nubes que me enseñaste. Y pensé: ¿qué tal si tuvieras un pedacito de cielo al que pudieras volver cuando quisieras?</p>
+      <a href="#viaje" class="button dark">Vamos a mirar arriba <span aria-hidden="true">↗</span></a>
+      <p class="subtle">Sin prisas. Hoy el cielo es tuyo.</p>
+    </div>
+    <div class="hero-photo">
+      <img src="dia.webp" alt="Nubes blancas de formas caprichosas sobre un cielo azul y montañas lejanas" fetchpriority="high">
+      <div class="photo-note"> <span aria-hidden="true">☼</span> Un cielo distinto, cada vez que vuelves a mirarlo.</div>
+      <div class="photograph-meta"><span>De esas cosas simples que hacen bonito el día.</span><span>☁</span></div>
+    </div>
+  </section>
+  <section id="viaje" class="journey">
+    <div class="section-heading"><div><p class="overline"><span class="dot"></span> Un día entero en tus manos</p><h2>Paseo entre las nubes.</h2></div><p>Recorre el día a tu ritmo. Desliza la luz o elige tu momento favorito; cada cielo tiene algo que contar.</p></div>
+    <div class="journey-grid">
+      <div class="scene-panel">
+        <div class="scene-photo" id="scenePhoto" aria-label="Paisaje del cielo seleccionado">
+          <img class="scene-img active" src="amanecer.webp" alt="Amanecer entre montañas cubiertas de niebla">
+          <img class="scene-img" src="dia.webp" alt="Cielo azul con nubes blancas y un valle">
+          <img class="scene-img" src="atardecer.webp" alt="Nubes anaranjadas y un árbol en el horizonte">
+          <img class="scene-img" src="noche.webp" alt="Noche tranquila con luna y nubes sobre montañas">
+          <div class="photo-shade"></div>
+          <div class="scene-caption"><span id="sceneTime" class="scene-time">06:24</span><span id="sceneName">Amanecer</span></div>
+          <div class="photo-credit">Un paisaje imaginado para ti</div>
+        </div>
+        <div class="time-control">
+          <div class="time-label"><label for="timeSlider">La luz del día</label><span id="sliderTime">Amanecer · 06:24</span></div>
+          <input id="timeSlider" aria-label="Recorrer las horas del día" type="range" min="0" max="300" value="0" step="1">
+          <div class="time-tabs" aria-label="Momentos del día">
+            <button type="button" class="moment active" data-scene="0" aria-pressed="true"><span>☼</span><span>Amanecer</span></button>
+            <button type="button" class="moment" data-scene="1" aria-pressed="false"><span>☁</span><span>Día</span></button>
+            <button type="button" class="moment" data-scene="2" aria-pressed="false"><span>◒</span><span>Atardecer</span></button>
+            <button type="button" class="moment" data-scene="3" aria-pressed="false"><span>☾</span><span>Noche</span></button>
+          </div>
+        </div>
+      </div>
+      <article class="story" id="story" aria-live="polite">
+        <p id="chapter" class="overline">Capítulo 01 · Comenzar</p>
+        <div class="story-icon" id="storyIcon" aria-hidden="true">☼</div>
+        <h3 id="storyTitle">Una ventana que se abre.</h3>
+        <p id="storyBody">La mañana empezó despacio. El sol no tenía prisa, y las nubes parecían flotar sobre un mundo que todavía estaba despertando. A veces, la vida también nos regala esa oportunidad: comenzar de nuevo, aunque sea poquito a poquito.</p>
+        <blockquote id="storyQuote">“Que nunca te falten amaneceres que te hagan pensar: hoy puede ser un día bonito.”</blockquote>
+        <div class="story-actions"><button id="previous" class="arrow-button" type="button" aria-label="Momento anterior" disabled>←</button><button id="next" class="button dark" type="button">Siguiente cielo <span>→</span></button></div>
+      </article>
+    </div>
+    <div class="scene-thumbs" aria-label="Galería de paisajes">
+      <button class="thumb active" data-scene="0" type="button" aria-pressed="true"><img src="amanecer.webp" alt=""><span>Amanecer</span></button>
+      <button class="thumb" data-scene="1" type="button" aria-pressed="false"><img src="dia.webp" alt=""><span>Día</span></button>
+      <button class="thumb" data-scene="2" type="button" aria-pressed="false"><img src="atardecer.webp" alt=""><span>Atardecer</span></button>
+      <button class="thumb" data-scene="3" type="button" aria-pressed="false"><img src="noche.webp" alt=""><span>Noche</span></button>
+    </div>
+  </section>
+  <section id="cuaderno" class="notebook">
+    <div class="paper">
+      <div class="section-heading"><div><p class="overline"><span class="dot"></span> El cuaderno de las nubes</p><h2>¿Tú qué ves aquí?</h2></div><p>Quizá un gatito, una ballena o algo que nadie más podría imaginar. Sigue la silueta de una nube con el dedo o el ratón. No hay respuestas correctas.</p></div>
+      <div class="sketch-grid">
+        <div class="sketch-work">
+          <div id="sketchFrame" class="sketch-frame"><img id="sketchImage" src="dia.webp" alt="Cielo para imaginar y dibujar figuras"><canvas id="drawing" aria-label="Lienzo para dibujar sobre las nubes"></canvas><span class="drawing-hint" id="drawingHint">Dibuja directamente sobre el cielo ☁</span></div>
+          <div class="sketch-toolbar">
+            <div class="colors" role="group" aria-label="Color del trazo">
+              <button type="button" class="color selected" data-color="#ffffff" style="--swatch:#fff" aria-label="Blanco" aria-pressed="true"></button>
+              <button type="button" class="color" data-color="#ffe3a9" style="--swatch:#ffe3a9" aria-label="Amarillo" aria-pressed="false"></button>
+              <button type="button" class="color" data-color="#f4abc7" style="--swatch:#f4abc7" aria-label="Rosa" aria-pressed="false"></button>
+              <button type="button" class="color" data-color="#b4e8ff" style="--swatch:#b4e8ff" aria-label="Azul" aria-pressed="false"></button>
+            </div>
+            <div class="draw-actions"><button id="undo" class="mini" type="button" disabled>Deshacer</button><button id="clear" class="mini" type="button" disabled>Limpiar</button></div>
+          </div>
+        </div>
+        <div class="sketch-side">
+          <h3>Tu propia postal.</h3>
+          <p>Elige un cielo, dibuja lo que encuentres y ponle un nombre. Después podrás llevarte tu pequeña obra.</p>
+          <label for="skySelect">Elige el paisaje</label>
+          <select id="skySelect"><option value="0">Amanecer</option><option value="1" selected>Día</option><option value="2">Atardecer</option><option value="3">Noche</option></select>
+          <label for="caption">¿Qué título le pondrías?</label>
+          <input type="text" id="caption" maxlength="75" placeholder="Ej. Una nube que parece un dragón">
+          <button id="savePostcard" type="button" class="button dark">Guardar mi postal <span aria-hidden="true">↓</span></button>
+          <p class="small-help">Se descarga como una imagen en tu dispositivo. Lo que escribas o dibujes no se envía a nadie.</p>
+          <p id="sketchStatus" class="feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="closing" id="final">
+    <div class="closing-image"><img src="atardecer.webp" alt="Cielo cálido de atardecer" loading="lazy"><p>Los cielos bonitos merecen más de una mirada.</p></div>
+    <article class="closing-copy">
+      <p class="overline"><span class="dot"></span> Antes de que te vayas...</p>
+      <h2>Ojalá nunca dejes<br> de mirar <em>hacia arriba.</em></h2>
+      <p>Me parece muy bonita esa costumbre tuya de detenerte a ver las nubes y encontrar algo especial en ellas. En un mundo donde casi todos vamos con prisa, mirar el cielo es una pequeña forma de recordar que todavía quedan cosas sencillas que valen la pena.</p>
+      <p>Así que, para tus vacaciones, te deseo un montón de amaneceres inesperados, atardeceres que te hagan sacar el teléfono, noches tranquilas y nubes que te den ganas de inventar historias.</p>
+      <p>Esta página no tiene una misión ni un final que tengas que completar. Es simplemente un espacio hecho pensando en algo que disfrutas. Vuelve cuando quieras, cierra cuando quieras, y sigue encontrando magia donde otros solo ven nubes.</p>
+      <p class="sign">Por todos los cielos que aún te faltan ver.<span>Con cariño, y felices fiestas. ☁</span></p>
+      <a class="return" href="#inicio">Volver al primer cielo ↑</a>
+    </article>
+  </section>
+</main>
+<footer class="footer"><span>☁ &nbsp; Cielos por descubrir</span><span>Hecho para una persona que sabe mirar lo bonito.</span></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
