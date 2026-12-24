@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f8f5ee">
 <title>Cielos por descubrir</title>
 <link rel="preload" as="image" href="dia.webp">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="header">
@@ -70,12 +70,25 @@
     </div>
   </section>
   <section id="figuras" class="cloud-observatory">
-    <div class="section-heading"><div><p class="overline"><span class="dot"></span> El cielo de tu imaginación</p><h2>¿Y si las nubes<br>tomaran forma?</h2></div><p>Un día miras arriba y encuentras algo que no esperabas. Elige una figura para ver cómo se esconde entre las nubes.</p></div>
+    <div class="section-heading"><div><p class="overline"><span class="dot"></span> El cielo de tu imaginación</p><h2>¿Y si las nubes<br>tomaran forma?</h2></div><p>Elige una figura y juega con la hora del día para ver cómo la luz pinta las nubes de colores distintos.</p></div>
     <div class="cloud-gallery">
-      <div class="cloud-stage">
+      <div class="cloud-view">
+        <div class="cloud-stage">
         <img id="cloudPhoto" src="nube-gato.webp" alt="Una nube blanca con forma de gatito en el cielo" loading="lazy">
+        <div id="cloudTint" class="light-tint" aria-hidden="true"></div>
         <div class="cloud-stage-shade"></div>
-        <div class="cloud-photo-caption"><span>Lo que encontraste en el cielo</span><strong id="cloudName">Un gatito</strong></div>
+        <div class="cloud-photo-caption"><span id="cloudTimeCaption">Día · 13:00</span><strong id="cloudName">Un gatito</strong></div>
+        </div>
+        <div class="cloud-light-controls">
+          <div class="time-label"><label for="cloudTime">Pinta el cielo con la hora</label><output id="cloudTimeLabel" for="cloudTime">13:00 · Día</output></div>
+          <input id="cloudTime" type="range" min="0" max="1439" step="1" value="780" aria-label="Hora de la nube" aria-valuetext="13:00, Día">
+          <div class="cloud-light-presets" role="group" aria-label="Horas del día">
+            <button type="button" data-light="390" aria-pressed="false"><span aria-hidden="true">☼</span>Amanecer</button>
+            <button type="button" data-light="780" aria-pressed="true"><span aria-hidden="true">☁</span>Día</button>
+            <button type="button" data-light="1110" aria-pressed="false"><span aria-hidden="true">◒</span>Atardecer</button>
+            <button type="button" data-light="1320" aria-pressed="false"><span aria-hidden="true">☾</span>Noche</button>
+          </div>
+        </div>
       </div>
       <div class="cloud-picker">
         <h3>Elige lo que quieres encontrar.</h3>
@@ -97,7 +110,7 @@
       <div class="section-heading"><div><p class="overline"><span class="dot"></span> El cuaderno de las nubes</p><h2>¿Tú qué ves aquí?</h2></div><p>Quizá un gatito, una ballena o algo que nadie más podría imaginar. Sigue la silueta de una nube con el dedo o el ratón. No hay respuestas correctas.</p></div>
       <div class="sketch-grid">
         <div class="sketch-work">
-          <div id="sketchFrame" class="sketch-frame"><img id="sketchImage" src="dia.webp" alt="Cielo para imaginar y dibujar figuras"><canvas id="drawing" aria-label="Lienzo para dibujar sobre las nubes"></canvas><span class="drawing-hint" id="drawingHint">Dibuja directamente sobre el cielo ☁</span></div>
+          <div id="sketchFrame" class="sketch-frame"><img id="sketchImage" src="dia.webp" alt="Cielo para imaginar y dibujar figuras"><div id="sketchTint" class="light-tint" aria-hidden="true"></div><canvas id="drawing" aria-label="Lienzo para dibujar sobre las nubes"></canvas><span class="drawing-hint" id="drawingHint">Dibuja directamente sobre el cielo ☁</span></div>
           <div class="sketch-toolbar">
             <div class="colors" role="group" aria-label="Color del trazo">
               <button type="button" class="color selected" data-color="#ffffff" style="--swatch:#fff" aria-label="Blanco" aria-pressed="true"></button>
@@ -113,7 +126,7 @@
           <p>Elige un cielo, dibuja lo que encuentres y ponle un nombre. Después podrás llevarte tu pequeña obra.</p>
           <label for="skySelect">Elige el paisaje</label>
           <select id="skySelect"><optgroup label="Paisajes"><option value="0">Amanecer</option><option value="1" selected>Día</option><option value="2">Atardecer</option><option value="3">Noche</option></optgroup><optgroup label="Figuras de nubes"><option value="4">Gato</option><option value="5">Conejo</option><option value="6">Ballena</option><option value="7">Mariposa</option><option value="8">Corazón</option><option value="9">Barquito</option></optgroup></select>
-          <label for="caption">¿Qué título le pondrías?</label>
+          <p class="sketch-light-note" id="sketchLightNote" hidden></p><label for="caption">¿Qué título le pondrías?</label>
           <input type="text" id="caption" maxlength="75" placeholder="Ej. Una nube que parece un dragón">
           <button id="savePostcard" type="button" class="button dark">Guardar mi postal <span aria-hidden="true">↓</span></button>
           <p class="small-help">Se descarga como una imagen en tu dispositivo. Lo que escribas o dibujes no se envía a nadie.</p>
@@ -136,6 +149,6 @@
   </section>
 </main>
 <footer class="footer"><span>☁ &nbsp; Cielos por descubrir</span><span>Hecho para una persona que sabe mirar lo bonito.</span></footer>
-<script src="app.js" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>
